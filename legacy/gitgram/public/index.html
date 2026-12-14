@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1621">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>GitGram</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+<canvas id="snow"></canvas>
+<div id="stage">
+
+<!-- ВХОД -->
+<div id="auth">
+  <div class="auth-card">
+    <div class="logo big"><span class="logo-ic" data-ic="send"></span> GitGram</div>
+    <div id="step-login">
+      <p class="muted">Войдите по номеру телефона или юзернейму</p>
+      <input id="a-login" placeholder="+7 900 000 00 00 или @username" autocomplete="off">
+      <button class="btn" id="a-start">Продолжить</button>
+    </div>
+    <div id="step-code" hidden>
+      <p class="muted" id="code-hint"></p>
+      <input id="a-name" placeholder="Ваше имя (для нового аккаунта)" hidden>
+      <input id="a-code" placeholder="Код" maxlength="5" autocomplete="off">
+      <button class="btn" id="a-verify">Войти</button>
+      <button class="link" id="a-back">← Назад</button>
+    </div>
+    <div id="step-pw" hidden>
+      <p class="muted">Введите облачный пароль</p>
+      <input id="a-pw" type="password" placeholder="Облачный пароль">
+      <button class="btn" id="a-pwgo">Подтвердить</button>
+    </div>
+    <div class="err" id="a-err"></div>
+  </div>
+</div>
+
+<!-- ПРИЛОЖЕНИЕ -->
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="side-top">
+      <button class="icon" id="burger" title="Меню" data-ic="menu"></button>
+      <div class="logo"><span class="logo-ic" data-ic="send"></span> <span id="brand-name">GitGram</span></div>
+    </div>
+    <div class="searchbox"><input id="search" placeholder="Поиск людей и каналов" autocomplete="off"></div>
+    <div id="tabs">
+      <button class="tab active" data-f="all">Все</button>
+      <button class="tab" data-f="private">Личные</button>
+      <button class="tab" data-f="group">Группы</button>
+      <button class="tab" data-f="channel">Каналы</button>
+    </div>
+    <div id="chatlist"></div>
+    <div id="me-bar"><div class="ava" id="me-ava"></div><div><div id="me-name"></div><div class="muted small" id="me-status">В сети</div></div></div>
+  </aside>
+
+  <div id="drawer-bg" hidden></div>
+  <nav id="drawer" class="drawer-closed">
+    <div class="drawer-head" id="drawer-head"></div>
+    <button data-a="profile"><i data-ic="user"></i>Мой профиль</button>
+    <button data-a="group"><i data-ic="users"></i>Создать группу</button>
+    <button data-a="channel"><i data-ic="megaphone"></i>Создать канал</button>
+    <button data-a="saved"><i data-ic="bookmark"></i>Избранное</button>
+    <button data-a="settings"><i data-ic="sliders"></i>Настройки</button>
+    <button data-a="theme"><i data-ic="moon"></i>Ночной режим <span class="switch" id="theme-sw"></span></button>
+    <button data-a="logout"><i data-ic="logout"></i>Выйти</button>
+    <div class="muted small drawer-foot">GitGram 0.1</div>
+  </nav>
+
+  <main id="main" data-bg="default">
+    <div id="empty" class="muted">Выберите чат, чтобы начать общение</div>
+    <div id="chat" hidden>
+      <header id="chat-head">
+        <button class="icon mob-only" id="ch-back" title="Назад" data-ic="back"></button>
+        <div class="ava" id="ch-ava"></div>
+        <div class="grow" id="ch-info"><div id="ch-title"></div><div class="muted small" id="ch-sub"></div></div>
+        <button class="icon" id="ch-search" title="Поиск по чату" data-ic="search"></button>
+        <button class="icon" id="ch-call" title="Позвонить" data-ic="call" hidden></button>
+        <button class="icon" id="ch-panel" title="Информация" data-ic="panel"></button>
+        <button class="icon" id="ch-more" title="Ещё" data-ic="more"></button>
+      </header>
+      <div id="msgs"></div>
+      <div id="replybar" hidden><span id="replytxt"></span><button class="icon" id="replyx" data-ic="x"></button></div>
+      <footer id="composer">
+        <button class="icon" id="attach" title="Прикрепить" data-ic="clip"></button>
+        <input type="file" id="file" hidden>
+        <input id="text" placeholder="Сообщение…" autocomplete="off">
+        <button class="icon" id="giftbtn" title="Подарить подарок" data-ic="gift" hidden></button>
+        <button class="icon" id="emoji" title="Эмодзи" data-ic="smile"></button>
+        <button class="icon" id="mic" title="Голосовое" data-ic="mic"></button>
+        <button class="icon accent" id="send" title="Отправить" hidden data-ic="send"></button>
+        <div id="emoji-pop" hidden></div>
+      </footer>
+    </div>
+  </main>
+
+  <aside id="info" hidden></aside>
+</div>
+
+<!-- МОДАЛКИ -->
+<div id="modal-bg" hidden><div id="modal"></div></div>
+</div><!-- /stage -->
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

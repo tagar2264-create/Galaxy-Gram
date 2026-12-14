@@ -1,0 +1,48 @@
+databases:
+  - name: galaxy-db
+    plan: free
+    databaseName: galaxy
+    user: galaxy
+services:
+  # Основной мессенджер: API + Socket.IO + веб-клиент (PostgreSQL)
+  - type: web
+    name: galaxy
+    runtime: node
+    plan: free
+    rootDir: server/node-foundation
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: galaxy-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ELECTRON_SKIP_BINARY_DOWNLOAD
+        value: "1"
+  # Python-воркер загрузки медиа
+  - type: web
+    name: galaxy-media
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/python-media/Dockerfile
+    dockerContext: ./services/python-media
+    healthCheckPath: /health
+    envVars:
+      - key: GALAXY_INTERNAL_KEY
+        generateValue: true
+  # Go-сервис (проверка готовности PostgreSQL)
+  - type: web
+    name: galaxy-go-core
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/go-core/Dockerfile
+    dockerContext: ./services/go-core
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: galaxy-db
+          property: connectionString

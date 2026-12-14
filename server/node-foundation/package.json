@@ -1,0 +1,35 @@
+{
+  "name": "galaxy-messenger",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Independent real-time messenger foundation for web and Windows",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:server:dev\" \"npm:web:dev\"",
+    "server": "node server/src/index.js",
+    "server:dev": "node --watch server/src/index.js",
+    "web": "vite --host 0.0.0.0",
+    "web:dev": "vite --host 0.0.0.0",
+    "desktop": "wait-on http://localhost:5173 && electron client/desktop/main.cjs",
+    "build": "vite build",
+    "start": "node server/src/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "pg": "^8.13.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "firebase-admin": "^13.0.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "electron": "^34.0.0",
+    "vite": "^6.1.0",
+    "wait-on": "^8.0.2"
+  }
+}
