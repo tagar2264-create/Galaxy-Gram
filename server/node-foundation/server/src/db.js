@@ -2,10 +2,17 @@ import 'dotenv/config';
 import pg from 'pg';
 
 if (!process.env.DATABASE_URL) { console.error('DATABASE_URL не задан (строка подключения PostgreSQL)'); process.exit(1); }
+const url = process.env.DATABASE_URL;
+const useSsl = process.env.PGSSL === '1' || /sslmode=require|neon\.tech/.test(url);
 export const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.PGSSL === '1' ? { rejectUnauthorized: false } : false
+  connectionString: url,
+  ssl: useSsl ? { rejectUnauthorized: false } : false,
+  max: 8,
+  idleTimeoutMillis: 30000,
+  keepAlive: true
 });
+// Облачные базы закрывают простаивающие соединения: не даём этому уронить сервер
+pool.on('error', e => console.error('PG idle client error:', e.message));
 export const q = (text, params = []) => pool.query(text, params);
 export const one = async (text, params) => (await q(text, params)).rows[0];
 export const isMember = async (cid, userId) => !!(await one('SELECT 1 FROM conversation_members WHERE conversation_id=$1 AND user_id=$2', [cid, userId]));
