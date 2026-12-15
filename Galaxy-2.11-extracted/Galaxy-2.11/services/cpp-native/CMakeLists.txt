@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(galaxy_native LANGUAGES CXX)
+add_library(galaxy_native STATIC src/galaxy_native.cpp)
+target_compile_features(galaxy_native PUBLIC cxx_std_17)
+target_include_directories(galaxy_native PUBLIC include)

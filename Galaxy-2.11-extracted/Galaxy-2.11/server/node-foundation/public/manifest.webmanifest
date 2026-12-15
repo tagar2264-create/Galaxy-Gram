@@ -1,0 +1,10 @@
+{
+  "name": "Galaxy Messenger",
+  "short_name": "Galaxy",
+  "description": "Общение без границ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0b14",
+  "theme_color": "#100d1c",
+  "icons": []
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>RocketGram</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+  <div id="snow-container"></div>
+
+  <div id="login" class="login-screen">
+    <div class="login-card">
+      <div class="logo">✈️</div>
+      <h1 style="text-align:center; margin-bottom:20px; font-size:24px;">Вход в RocketGram</h1>
+      <div class="login-form">
+        <input id="phone" value="+8881488" placeholder="Номер телефона" type="tel">
+        <input id="code" value="1234" placeholder="Код из СМС" type="number">
+        <input id="cloudPasswordInput" type="password" placeholder="Облачный пароль (если есть)">
+        <button id="btnLogin" class="login-btn">Войти</button>
+      </div>
+      <div id="loginError" class="error" style="margin-top:10px; text-align:center;"></div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden tab-chats">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <button id="headerMenuBtn" class="icon-btn menu-btn" title="Профиль">☰</button>
+        <div class="header-title">RocketGram <span style="font-size:20px;">❄️</span></div>
+      </div>
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Поиск чатов" class="search-input">
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+      <div class="chats" id="chatsList"></div>
+      <div class="fab-container"><button class="fab-btn" id="openCreateChat" title="Создать чат">✏️</button></div>
+    </aside>
+
+    <main class="chat-panel" id="chatPanelBackground">
+      <div id="emptyChatState" class="empty-chat-state">
+        <div class="empty-pill">Выберите, кому хотели бы написать</div>
+      </div>
+      <div id="activeChatContainer" class="active-chat-container hidden">
+        <header class="chat-head" id="chatHeadInfo">
+          <button id="mobileBackBtn" class="icon-btn" style="margin-right:5px; font-size:24px;">←</button>
+          <div class="avatar" id="headAvatar">💬</div>
+          <div>
+            <div class="chat-title" id="headTitle">Чат</div>
+            <div class="chat-status" id="headStatus">нажмите для профиля</div>
+          </div>
+          <button id="chatSettingsBtn" class="icon-btn hidden" style="margin-left: auto;">⚙️</button>
+        </header>
+        
+        <div id="messages" class="messages"></div>
+        
+        <div id="stickerPanel" class="sticker-panel hidden"></div>
+
+        <form id="messageForm" class="composer">
+          <button type="button" id="toggleStickers" class="sticker-btn">😀</button>
+          <input id="messageInput" placeholder="Написать сообщение..." autocomplete="off">
+          <button type="submit" class="send-btn">➤</button>
+        </form>
+        <div id="readOnlyBanner" class="read-only hidden">Только чтение</div>
+      </div>
+    </main>
+
+    <div class="mobile-bottom-nav-wrapper">
+      <div class="mobile-bottom-nav">
+        <div class="nav-item active" id="navChats"><span class="nav-icon">💬</span><span class="nav-text">Чаты</span></div>
+        <div class="nav-item" id="navSettings"><span class="nav-icon">⚙️</span><span class="nav-text">Настройки</span></div>
+        <div class="nav-item" id="navProfile"><span class="nav-icon">👤</span><span class="nav-text">Профиль</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКИ -->
+  <div id="peerProfileModal" class="modal hidden">
+    <div class="modal-content tg-profile">
+      <div class="tg-profile-header" id="peerHeaderBg"><button class="close-btn close-modal">&times;</button></div>
+      <div class="tg-avatar-wrap"><div class="tg-avatar" id="peerAvatar">Г</div><div id="peerActiveNft" class="active-nft hidden"></div></div>
+      <div class="tg-profile-info">
+        <h2><span id="peerName">Имя</span> <span id="peerTag" class="tag-badge hidden"></span> <span id="peerPlus" class="plus-badge hidden" title="RocketPlus">🚀</span></h2>
+        <div class="tg-username" id="peerUsername">@username</div>
+        <div class="prof-bio" id="peerBio">Описание</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-content tg-profile">
+      <div class="tg-profile-header" id="profHeaderBg"><button class="close-btn close-modal">&times;</button><button id="openSettingsFromProfile" class="close-btn" style="right: 55px;">⚙️</button></div>
+      <div class="tg-avatar-wrap">
+        <div class="tg-avatar" id="profAvatar">Г</div>
+        <div id="activeNftDisplay" class="active-nft hidden"></div>
+      </div>
+      <div class="tg-profile-info">
+        <h2><span id="profName">Гость</span> <span id="profTag" class="tag-badge hidden"></span> <span id="profPlus" class="plus-badge hidden" title="RocketPlus">🚀</span></h2>
+        <div class="tg-username" id="profUsername">@username</div>
+        <div class="premium-username hidden" id="profSecondaryUsername"><span class="crown-icon"></span> @username</div>
+        <div class="tg-phone" id="profPhone">+8881488</div>
+        <div class="prof-bio" id="profBio">Описание</div>
+        <div class="tg-wallet"><span>⭐ <b id="profStars">0</b></span><span>💎 <b id="profGrams">0</b></span></div>
+      </div>
+      <div class="tg-actions" style="grid-template-columns: 1fr;">
+        <button id="btnBuyRocketPlus" class="tg-action-btn" style="background: linear-gradient(135deg, #ff8c00, #ff0080); color: white;">🚀 Купить RocketPlus (100 ⭐)</button>
+      </div>
+      <div class="tg-actions">
+        <button id="btnOpenStore" class="tg-action-btn">🛒 Магазин</button>
+        <button id="btnMyNfts" class="tg-action-btn">🎒 Мои NFT</button>
+        <button id="btnOpenFrames" class="tg-action-btn" style="grid-column: span 2;">🖼️ Рамки</button>
+        <button id="btnClaimBonus" class="tg-action-btn" style="grid-column: span 2;">🎁 Бонус</button>
+      </div>
+      <div style="padding: 0 20px 20px;"><button id="logout" class="save-settings-btn" style="background: #ff4b4b; width: 100%;">Выйти из аккаунта</button></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА РАМОК -->
+  <div id="framesModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Рамки</h2><button class="close-btn close-modal">&times;</button></div>
+      <div class="settings-body">
+        
+        <h3 class="frame-section-title">Рамка аватара</h3>
+        <div class="frames-grid" data-frames="avatar"></div>
+
+        <h3 class="frame-section-title" style="margin-top:18px;">Рамка профиля</h3>
+        <div class="frames-grid" data-frames="profile"></div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 15px; margin-top: 15px;">
+          <button id="btnResetFrames" class="save-settings-btn" style="background: transparent; border: 1px solid var(--border); margin: 0;">Убрать все рамки</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header"><h2>Настройки</h2><button class="close-btn close-modal">&times;</button></div>
+      <div class="settings-body">
+        <div class="setting-group"><label>Аватарка</label><input type="file" id="setAvatarFile" accept="image/*" class="file-input"></div>
+        <div class="setting-group"><label>Имя</label><input type="text" id="setName"></div>
+        <div class="setting-group"><label>Юзернейм</label><input type="text" id="setUsername"></div>
+        <div class="setting-group"><label>Описание (Bio)</label><input type="text" id="setBio"></div>
+        <div class="setting-group"><label>Облачный пароль (2FA)</label><input type="password" id="setCloudPassword" placeholder="Новый пароль (пусто — не менять)" autocomplete="new-password"><button type="button" id="btnRemoveCloud" class="link-btn hidden">Отключить облачный пароль</button></div>
+        
+        <div id="plusPromo" style="border-top: 1px solid var(--border); padding-top: 15px; margin-top: 10px;">
+          <button id="btnBuyRocketPlus2" type="button" class="save-settings-btn" style="background: linear-gradient(135deg, #ff8c00, #ff0080); margin: 0;">🚀 Купить RocketPlus (100 ⭐)</button>
+          <p class="hint" style="margin-top:8px;">Второй юзернейм, платные сообщения, фоны чата и бейдж 🚀.</p>
+        </div>
+
+        <div id="premiumSettingsGroup" class="hidden" style="border-top: 1px solid var(--border); padding-top: 15px; margin-top: 10px;">
+          <h3 style="font-size: 16px; margin-bottom: 10px; color: #ff8c00;">RocketPlus Настройки</h3>
+          <div class="setting-group"><label>Второй юзернейм</label><input type="text" id="setSecondaryUsername" placeholder="@mynick"></div>
+          <div class="setting-group"><label>Цена за сообщение мне (Stars)</label><input type="number" id="setPaidPrice" min="0" placeholder="0"></div>
+          <div class="setting-group">
+            <label>Фон чата</label>
+            <select id="setBg"><option value="default">Стандартный</option><option value="galaxy">Галактика</option><option value="anime">Аниме</option><option value="samurai">Самурай</option><option value="japan">Япония</option></select>
+          </div>
+        </div>
+
+        <div id="settingsFrames" style="border-top: 1px solid var(--border); padding-top: 15px; margin-top: 10px;">
+          <h3 class="frame-section-title">Рамка аватара</h3>
+          <div class="frames-grid" data-frames="avatar"></div>
+          <h3 class="frame-section-title" style="margin-top:16px;">Рамка профиля</h3>
+          <div class="frames-grid" data-frames="profile"></div>
+          <p class="hint" style="margin-top:8px;">Новая рамка стоит 50 ⭐, купленные применяются бесплатно. Рамка применяется сразу.</p>
+        </div>
+
+        <div class="setting-group"><label>Снег на экране</label><select id="setSnow"><option value="off">Выключен</option><option value="on">Включен</option></select></div>
+        
+        <div style="border-top: 1px solid var(--border); padding-top: 15px; margin-top: 10px;">
+          <button id="btnBuyTag" type="button" class="save-settings-btn" style="background: linear-gradient(135deg, #ff8c00, #ff4500); margin: 0;">Купить тег (50 ⭐)</button>
+        </div>
+
+        <button id="saveSettingsBtn" type="button" class="save-settings-btn" style="margin-top: 20px;">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="createChatModal" class="modal hidden"><div class="modal-content"><div class="modal-header"><h2>Создать</h2><button class="close-btn close-modal">&times;</button></div><div class="settings-body"><div class="setting-group"><label>Название</label><input type="text" id="newChatName"></div><div class="setting-group"><label>Юзернейм</label><input type="text" id="newChatUsername" placeholder="@mygroup"></div><div class="setting-group"><label>Тип</label><select id="newChatType"><option value="group">Группа</option><option value="channel">Канал</option></select></div><button id="createChatBtn" class="save-settings-btn">Создать</button></div></div></div>
+  
+  <div id="storeModal" class="modal hidden"><div class="modal-content"><div class="modal-header"><h2>Магазин NFT</h2><button class="close-btn close-modal">&times;</button></div><div id="storeGrid" class="nft-grid" style="padding: 20px;"></div></div></div>
+  
+  <div id="myNftsModal" class="modal hidden"><div class="modal-content"><div class="modal-header"><h2>Мои NFT</h2><button class="close-btn close-modal">&times;</button></div><div id="myNftsGrid" class="nft-grid" style="padding: 20px;"></div></div></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+:root{--bg:#17212b;--side:#0e1621;--panel:#1c2733;--hover:#202b36;--active:#2b5278;--accent:#5288c1;--text:#f5f5f5;--muted:#7f91a4;--own:#2b5278;--other:#182533;--line:#0b121a;--danger:#e5534b}
+body.light{--bg:#e6ebee;--side:#fff;--panel:#f4f4f5;--hover:#f0f2f5;--active:#3390ec;--accent:#3390ec;--text:#111;--muted:#707579;--own:#eeffde;--other:#fff;--line:#dfe1e5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;font-size:15px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:var(--text);background:var(--panel);border:1px solid transparent;border-radius:10px;padding:10px 12px;outline:none;width:100%}
+input:focus,textarea:focus{border-color:var(--accent)}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}.small{font-size:12.5px}.grow{flex:1;min-width:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+
+/* лого */
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;letter-spacing:.3px}
+.logo-ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;transform:rotate(-20deg)}
+.logo.big{font-size:30px;justify-content:center;margin-bottom:14px}.logo.big .logo-ic{width:46px;height:46px;font-size:20px}
+
+/* вход */
+#auth{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:10}
+.auth-card{width:360px;max-width:92vw;background:var(--side);padding:28px;border-radius:18px;display:flex;flex-direction:column;gap:12px}
+.auth-card>div{display:flex;flex-direction:column;gap:12px}
+.btn{background:var(--accent);color:#fff;padding:11px;border-radius:10px;font-weight:600}.btn:hover{filter:brightness(1.1)}
+.btn.danger{background:var(--danger)}.btn.ghost{background:var(--panel);color:var(--text)}
+.link{color:var(--accent);padding:4px}.err{color:var(--danger);min-height:18px;font-size:13.5px;text-align:center}
+
+/* каркас */
+#app{display:flex;height:100%}
+#sidebar{width:330px;min-width:260px;background:var(--side);display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.side-top{display:flex;align-items:center;gap:10px;padding:10px 12px 4px}
+.icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--muted);flex:none}
+.icon:hover{background:var(--hover)}.icon.accent{color:var(--accent)}
+.searchbox{padding:6px 12px}.searchbox input{border-radius:20px;padding:8px 14px}
+#tabs{display:flex;gap:2px;padding:0 8px;border-bottom:1px solid var(--line)}
+.tab{padding:8px 10px;color:var(--muted);font-size:13.5px;border-bottom:2px solid transparent}
+.tab.active{color:var(--accent);border-color:var(--accent)}
+#chatlist{flex:1;overflow-y:auto;padding:4px}
+.item{display:flex;gap:10px;padding:8px;border-radius:10px;cursor:pointer;align-items:center}
+.item:hover{background:var(--hover)}.item.active{background:var(--active);color:#fff}
+.item .meta{flex:1;min-width:0}
+.item .row{display:flex;justify-content:space-between;gap:6px}
+.item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .l{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.item.active .l,.item.active .time{color:#d6e4f3}
+.time{font-size:12px;color:var(--muted)}
+.badge{background:var(--accent);color:#fff;border-radius:12px;font-size:12px;min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center}
+.sect{padding:8px 10px;color:var(--muted);font-size:12.5px;text-transform:uppercase}
+#me-bar{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--panel);margin:8px;border-radius:12px}
+#me-bar>div:nth-child(2){flex:1;min-width:0}#me-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;position:relative;font-size:17px}
+.ava.sm{width:34px;height:34px;font-size:13px}.ava.xl{width:96px;height:96px;font-size:36px}
+.ava .dot{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#3fc76b;border:2px solid var(--side)}
+
+/* drawer */
+#drawer-bg{position:fixed;inset:0;background:#0006;z-index:20}
+#drawer{position:fixed;left:0;top:0;bottom:0;width:300px;background:var(--side);z-index:21;transition:transform .2s;display:flex;flex-direction:column}
+#drawer.drawer-closed{transform:translateX(-100%)}
+.drawer-head{padding:20px 16px;background:var(--panel);display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+#drawer>button{text-align:left;padding:13px 18px;display:flex;align-items:center;gap:8px}
+#drawer>button:hover{background:var(--hover)}
+.drawer-foot{margin-top:auto;padding:14px 18px}
+.switch{margin-left:auto;width:34px;height:18px;border-radius:9px;background:var(--muted);position:relative;transition:.2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--accent)}.switch.on::after{left:18px}
+
+/* чат */
+#main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+#empty{margin:auto;background:var(--side);padding:6px 14px;border-radius:16px;font-size:14px}
+#chat{display:flex;flex-direction:column;height:100%}
+#chat-head{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--side);border-bottom:1px solid var(--line);cursor:default}
+#ch-title{font-weight:600}
+#msgs{flex:1;overflow-y:auto;padding:14px 5% 8px;display:flex;flex-direction:column;gap:3px}
+.msg{max-width:min(520px,80%);padding:7px 11px 5px;border-radius:14px;background:var(--other);position:relative;align-self:flex-start;word-wrap:break-word;overflow-wrap:anywhere}
+.msg.own{background:var(--own);align-self:flex-end}
+body.light .msg.own{color:#111}
+.msg .from{font-weight:600;font-size:13.5px;margin-bottom:2px}
+.msg .txt{white-space:pre-wrap}
+.msg .ft{font-size:11.5px;color:var(--muted);text-align:right;margin-top:2px;user-select:none}
+.msg img{max-width:100%;max-height:340px;border-radius:10px;display:block;margin:2px 0}
+.msg .quote{border-left:3px solid var(--accent);padding:2px 8px;margin-bottom:4px;font-size:13.5px;background:#ffffff10;border-radius:4px;cursor:pointer}
+.msg .quote b{color:var(--accent);display:block}
+.reacts{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.react{background:#ffffff14;border-radius:12px;padding:1px 8px;font-size:13px;cursor:pointer}.react.mine{background:var(--accent);color:#fff}
+.acts{position:absolute;top:-14px;right:8px;background:var(--panel);border-radius:10px;display:none;box-shadow:0 2px 8px #0005;z-index:2}
+.msg:hover .acts{display:flex}.acts button{padding:3px 7px;font-size:14px}.acts button:hover{background:var(--hover);border-radius:8px}
+.day{align-self:center;background:#00000050;color:#fff;font-size:12.5px;padding:2px 12px;border-radius:12px;margin:8px 0}
+#replybar{display:flex;align-items:center;gap:8px;padding:6px 16px;background:var(--side);border-top:1px solid var(--line);border-left:3px solid var(--accent)}
+#replytxt{flex:1;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#composer{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--side);position:relative}
+#text{border-radius:20px;background:var(--panel)}
+#emoji-pop{position:absolute;bottom:58px;right:60px;background:var(--panel);border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;box-shadow:0 4px 16px #0007;z-index:5}
+#emoji-pop button{font-size:22px;padding:4px;border-radius:8px}#emoji-pop button:hover{background:var(--hover)}
+#mic.rec{color:var(--danger);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.4}}
+audio{max-width:240px;height:36px}
+.typing{color:var(--accent)}
+
+/* правая панель */
+#info{width:340px;background:var(--side);border-left:1px solid var(--line);overflow-y:auto}
+.pcard{margin:12px;background:var(--panel);border-radius:16px;overflow:hidden}
+.banner{height:90px}
+.pcard .body{padding:0 16px 16px}
+.pcard .ava.xl{margin-top:-48px;border:6px solid var(--panel)}
+.pcard h3{margin-top:8px;font-size:20px}
+.sec{margin:12px 0 0}.sec b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.stats div{padding:9px 16px;display:flex;gap:14px;color:var(--muted)}.stats div span:first-child{width:20px}
+
+/* модалка */
+#modal-bg{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:30}
+#modal{background:var(--side);border-radius:16px;width:760px;max-width:95%;max-height:90vh;overflow:hidden;display:flex;flex-direction:column}
+#modal.small{width:400px}
+.m-head{display:flex;align-items:center;padding:14px 18px;font-weight:700;font-size:17px;border-bottom:1px solid var(--line)}.m-head span{flex:1}
+.m-body{display:flex;min-height:0;overflow:hidden}
+.m-tabs{width:190px;padding:10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.m-tabs button{text-align:left;padding:9px 12px;border-radius:8px}.m-tabs button.active,.m-tabs button:hover{background:var(--hover)}.m-tabs button.active{color:var(--accent)}
+.m-pane{flex:1;padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.m-pane.solo{width:100%}
+.field label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.colors{display:flex;gap:8px;flex-wrap:wrap}.colors button{width:30px;height:30px;border-radius:50%;border:3px solid transparent}.colors button.sel{border-color:#fff}
+input[type=range]{padding:0;accent-color:var(--accent);border:0;background:none}
+.rowx{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.rowx input[type=range]{flex:1}.val{width:34px;text-align:right;color:var(--muted)}
+.ok{color:#3fc76b;font-size:13.5px;min-height:18px}
+@media(max-width:800px){#sidebar{width:100%}#info{position:fixed;right:0;top:0;bottom:0;z-index:15;width:88%}.m-body{flex-direction:column}.m-tabs{width:100%;flex-direction:row;overflow-x:auto;border-right:0}}
+
+/* ===== перенос из RocketGram ===== */
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.vb{color:#3da5f5;font-size:.85em}.pb{font-size:.85em}
+.tagc{background:var(--accent);color:#fff;border-radius:6px;padding:0 5px;font-size:.7em;font-weight:700;vertical-align:middle}
+.wallet{color:#f5af19;font-size:13px;margin-top:4px}.wallet.big{font-size:16px;font-weight:600}
+.drawer-head .btn{margin-top:6px}
+.stk{width:150px;height:150px;object-fit:contain;display:block}
+.msg.stkmsg{background:transparent!important;padding:0}.msg.stkmsg .ft{padding:0 6px}
+#stk-pop{position:absolute;bottom:58px;right:20px;background:var(--panel);border-radius:12px;padding:8px;display:flex;gap:8px;max-width:420px;overflow-x:auto;box-shadow:0 4px 16px #0007;z-index:5}
+#stk-pop img{width:84px;height:84px;object-fit:contain;cursor:pointer;border-radius:8px}#stk-pop img:hover{background:var(--hover)}
+/* рамки */
+.fav-1{border:3px solid #fff!important;box-shadow:0 0 15px #ffffff80}
+.fav-2{border:3px solid #a8c0ff!important;box-shadow:0 0 20px #a8c0ff80}
+.fav-3{border:4px solid #00c6ff!important;box-shadow:0 0 25px #00c6ffcc}
+.fprof-1{border:2px solid #666!important;box-shadow:0 0 25px #ffffff4d!important}
+.fprof-2{border:2px solid #222!important;box-shadow:0 0 25px #000000e6!important}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fr{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border-radius:10px;background:var(--panel);cursor:pointer;border:2px solid transparent;font-size:12.5px}
+.fr.active{border-color:var(--accent)}.fr small{color:#f5af19}
+.frp{width:40px;height:40px;border-radius:50%;background:#444;display:grid;place-items:center}
+.frp.fprof-1,.frp.fprof-2{border-radius:10px}
+/* NFT */
+.nftgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nftc{border-radius:14px;padding:12px 6px;text-align:center;color:#fff;cursor:pointer;text-shadow:0 1px 3px #0008}
+.nftc[data-active]{outline:3px solid var(--accent)}
+.nftc .e{font-size:34px}.nftc .n{font-weight:600;font-size:13px}.nftc .r{font-size:11px;opacity:.85}.nftc .pr{margin-top:4px;font-weight:700;font-size:13px}
+.nftrow{display:flex;gap:6px;flex-wrap:wrap}.nftmini{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:20px}
+/* фоны чата */
+#main[data-bg=galaxy] #msgs{background:radial-gradient(circle at 50% 50%,#1a0033,#000)}
+#main[data-bg=anime] #msgs{background:linear-gradient(135deg,#ff9a9e,#fecfef)}
+#main[data-bg=samurai] #msgs{background:linear-gradient(to right,#870000,#190a05)}
+#main[data-bg=japan] #msgs{background:radial-gradient(circle at 10% 20%,#ef6b6b,#fff 90%)}
+/* шрифты */
+body.font-minecraft{font-family:'Pixelify Sans','VT323',monospace;font-size:15px;line-height:1.35;font-weight:400;letter-spacing:0}
+body.font-minecraft .item .t,body.font-minecraft h3,body.font-minecraft b,body.font-minecraft .logo,body.font-minecraft .tab,body.font-minecraft .btn{font-weight:500}
+body.font-minecraft .item .l,body.font-minecraft .time,body.font-minecraft .small{font-size:13px}
+body.font-serif{font-family:'Playfair Display',serif}
+body.font-mono{font-family:'Roboto Mono',monospace}
+/* стиль Discord */
+body.theme-discord.dark{--bg:#313338;--side:#2b2d31;--panel:#383a40;--hover:#35373c;--active:#404249;--accent:#5865f2;--own:transparent;--other:transparent;--line:#1e1f22}
+body.theme-discord #sidebar{width:300px}
+body.theme-discord .item{border-radius:4px}
+body.theme-discord .badge{background:#f23f42;border-radius:8px}
+body.theme-discord .msg,body.theme-discord .msg.own{max-width:100%;align-self:stretch;border-radius:0;background:transparent;padding:4px 10px}
+body.theme-discord .msg:hover{background:#ffffff08}
+body.theme-discord .msg.own .from,body.theme-discord .msg .from{display:block}
+body.theme-discord .msg .ft{text-align:left}
+body.theme-discord #msgs{gap:0;padding:14px 16px}
+body.theme-discord #chat-head{box-shadow:0 1px 0 #0004;border-bottom:0}
+
+/* профиль как в Telegram */
+.tgprof{position:relative;text-align:center;padding:22px 0 6px}
+.xbtn{position:absolute;right:12px;top:10px}
+.pav{display:flex;justify-content:center}.pav .ava.xl{border:0}
+.tgprof h3{margin-top:10px;font-size:19px}
+.pst{color:var(--muted);font-size:14px;margin-top:2px}.pst.on{color:var(--accent)}
+.pacts{display:flex;gap:8px;padding:16px 16px 4px}
+.pacts button{flex:1;background:var(--panel);border-radius:10px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px}
+.pacts button:hover{background:var(--hover)}.pacts button span{font-size:20px}
+.prows{text-align:left;margin-top:12px;border-top:1px solid var(--line)}
+.prow{padding:11px 22px}.prow .pv{overflow-wrap:anywhere}.prow .pl{color:var(--muted);font-size:13px;margin-top:2px}
+.ulink{color:var(--accent)}
+.also{color:var(--muted);margin-top:3px}
+.verif{color:var(--accent);opacity:.85;margin-top:7px;font-size:14px;line-height:1.35}
+.giftrow{display:flex;align-items:center;gap:18px;padding:14px 22px;margin-top:8px;border-top:6px solid var(--line);text-align:left}
+.giftrow .cnt{color:var(--accent)}
+
+/* сцена */
+#stage{position:fixed;inset:0;overflow:hidden}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border-radius:10px;background:var(--panel);border:2px solid transparent}
+.opt:hover{background:var(--hover)}.opt.sel{border-color:var(--accent)}
+.m-pane>*{flex-shrink:0}
+
+.item .row{align-items:center}.time{white-space:nowrap}
+.logo #brand-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}
+.tab{white-space:nowrap}
+
+button.giftrow{width:100%;cursor:pointer;color:var(--text);font:inherit}button.giftrow:hover{background:var(--hover)}
+
+.m-scroll{overflow-y:auto;max-height:90vh}
+
+/* без полос прокрутки в модальных окнах */
+#modal,#modal *{scrollbar-width:none;-ms-overflow-style:none}
+#modal::-webkit-scrollbar,#modal *::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* ================= ТЕЛЕФОННЫЙ ИНТЕРФЕЙС ================= */
+.mob-only{display:none}
+body.mobile .mob-only{display:grid}
+body.mobile{font-size:16px}
+body.mobile #app{display:block;height:100%}
+body.mobile #sidebar{width:100%;min-width:0;height:100%;border-right:0;padding-top:env(safe-area-inset-top)}
+body.mobile #main{position:fixed;inset:0;display:none;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top)}
+body.mobile.in-chat #main{display:flex}
+body.mobile.in-chat #sidebar{display:none}
+body.mobile #empty{display:none}
+body.mobile .side-top{padding:12px 12px 6px}
+body.mobile .icon{width:44px;height:44px}
+body.mobile .item{padding:10px 8px}
+body.mobile .tab{padding:10px 12px;font-size:14.5px}
+body.mobile #me-bar{margin:8px 8px calc(8px + env(safe-area-inset-bottom))}
+body.mobile input,body.mobile select,body.mobile textarea{font-size:16px}
+body.mobile #chat-head{padding:6px 8px;gap:6px}
+body.mobile #ch-search{display:none}
+body.mobile #msgs{padding:10px 10px 6px}
+body.mobile .msg{max-width:86%}
+body.mobile .acts{display:none;right:4px}
+body.mobile .msg.show-acts .acts{display:flex}
+body.mobile .acts button{padding:6px 9px;font-size:17px}
+body.mobile #composer{padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:2px}
+body.mobile #emoji-pop{left:8px;right:8px;bottom:62px}
+body.mobile #stk-pop{left:8px;right:8px;max-width:none;bottom:62px}
+body.mobile #replybar{padding:6px 12px}
+body.mobile #info{position:fixed;inset:0;width:100%;z-index:15;border-left:0;padding-top:env(safe-area-inset-top)}
+body.mobile .minfo-x{position:sticky;top:6px;margin:6px 0 0 8px;z-index:2;background:var(--panel)}
+body.mobile #drawer{width:82%;max-width:320px}
+body.mobile #drawer>button{padding:15px 18px}
+body.mobile #modal-bg{place-items:stretch}
+body.mobile #modal,body.mobile #modal.small{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0}
+body.mobile .m-body{flex-direction:column}
+body.mobile .m-tabs{width:100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);flex:none}
+body.mobile .m-tabs button{white-space:nowrap}
+body.mobile .m-pane{padding:14px}
+body.mobile .m-scroll{max-height:100%;height:100%}
+body.mobile .nftgrid{grid-template-columns:repeat(2,1fr)}
+body.mobile .frames{grid-template-columns:repeat(3,1fr)}
+body.mobile .auth-card{padding:22px}
+body.mobile .stk{width:120px;height:120px}
+
+.dev{display:flex;align-items:center;gap:12px;background:var(--panel);padding:12px;border-radius:12px}
+.dic{font-size:28px}.dmeta{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+
+.nftsect{grid-column:1/-1;color:var(--muted);font-size:12.5px;text-transform:uppercase;margin-top:8px}
+.nftc[data-r="Редкий"]{box-shadow:0 0 8px #4facfe99}
+.nftc[data-r="Эпический"]{box-shadow:0 0 10px #b24bf3bb}
+.nftc[data-r="Мифический"]{box-shadow:0 0 12px #ff5f6dcc}
+.nftc[data-r="Легендарный"]{box-shadow:0 0 14px #ffd200dd}
+
+/* ================= ИКОНКИ ================= */
+svg.ico{width:22px;height:22px;flex:none;display:block}
+i[data-ic]{display:inline-flex;align-items:center;font-style:normal}
+.logo-ic svg.ico{width:15px;height:15px;transform:rotate(20deg)}.logo.big .logo-ic svg.ico{width:24px;height:24px}
+.m-tabs button{display:flex;align-items:center;gap:10px}.m-tabs svg.ico,#drawer svg.ico,.pacts svg.ico,.giftrow svg.ico,.ci svg.ico{width:20px;height:20px}
+#drawer>button{gap:16px}#drawer>button svg.ico{color:var(--muted)}
+.pacts button i{font-size:0}.pacts svg.ico{width:22px;height:22px;color:var(--accent)}
+.giftrow svg.ico{color:var(--accent)}
+#replyx svg.ico{width:18px;height:18px}
+.icon{transition:background-color .15s,color .15s,transform .12s}
+.icon:hover{color:var(--text)}.icon.accent:hover{color:var(--accent)}
+
+/* ================= АНИМАЦИИ ================= */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+*{-webkit-tap-highlight-color:transparent}
+body,#sidebar,#main,#chat-head,#composer,#info,#drawer,#modal,.item,.msg,input,select,.btn,.tab,.panel{transition:background-color .25s,border-color .25s,color .2s}
+button{transition:background-color .15s,color .15s,transform .12s var(--ease),opacity .15s,box-shadow .2s}
+button:active:not(:disabled){transform:scale(.95)}
+.item{transition:background-color .15s,transform .12s var(--ease)}.item:active{transform:scale(.985)}
+.tab{transition:color .2s,border-color .25s}
+@keyframes msgIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes msgInOwn{from{opacity:0;transform:translate(14px,10px) scale(.96)}to{opacity:1;transform:none}}
+.msg-in{animation:msgIn .3s var(--ease) both;transform-origin:bottom left}
+.msg.own.msg-in{animation-name:msgInOwn;transform-origin:bottom right}
+.msg.stkmsg.msg-in{animation-name:stkIn}
+@keyframes stkIn{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes fadeOut{to{opacity:0}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes modalOut{to{opacity:0;transform:translateY(8px) scale(.97)}}
+#modal-bg:not([hidden]){animation:fadeIn .18s ease}
+#modal-bg:not([hidden]) #modal{animation:modalIn .24s var(--ease)}
+#modal-bg.closing{animation:fadeOut .17s ease forwards}
+#modal-bg.closing #modal{animation:modalOut .17s ease forwards}
+#drawer{transition:transform .3s var(--ease)}
+#drawer-bg{opacity:0;transition:opacity .28s ease}#drawer-bg.on{opacity:1}
+@keyframes infoIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+#info:not([hidden]){animation:infoIn .28s var(--ease)}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+#emoji-pop:not([hidden]){animation:popIn .18s var(--ease);transform-origin:bottom right}
+#send:not([hidden]),#mic:not([hidden]){animation:popIn .16s var(--ease)}
+#replybar:not([hidden]){animation:popIn .18s var(--ease);transform-origin:bottom left}
+@keyframes chatIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes chatInMob{from{opacity:.4;transform:translateX(38%)}to{opacity:1;transform:none}}
+.chat-enter{animation:chatIn .26s var(--ease)}
+body.mobile .chat-enter{animation-name:chatInMob;animation-duration:.3s}
+@keyframes ctxIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+.badge{transition:transform .2s var(--ease)}
+.switch,.switch::after{transition:.25s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ================= МЕНЮ СООБЩЕНИЯ ================= */
+#ctx{position:fixed;z-index:40;background:var(--panel);border-radius:14px;box-shadow:0 10px 34px #0009;padding:6px;min-width:228px;transform-origin:top left;animation:ctxIn .16s var(--ease)}
+.crx{display:flex;gap:1px;padding:2px 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.crx button{font-size:20px;padding:5px 0;border-radius:8px;flex:1;transition:transform .12s var(--ease),background-color .12s}
+.crx button:hover{background:var(--hover);transform:scale(1.25)}
+.ci{display:flex;align-items:center;gap:14px;width:100%;padding:9px 12px;border-radius:8px;text-align:left;font-size:14.5px}
+.ci:hover{background:var(--hover)}.ci.danger{color:var(--danger)}.ci.danger svg{color:var(--danger)}
+.ci svg{color:var(--muted)}
+
+/* ================= ЭМОДЗИ + СТИКЕРЫ ================= */
+#emoji-pop{display:block;width:340px;max-width:calc(100% - 16px);padding:0;overflow:hidden;right:60px;bottom:58px}
+.ptabs{display:flex;border-bottom:1px solid var(--line)}
+#emoji-pop .ptabs button{flex:1;padding:10px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;border-radius:0}
+#emoji-pop .ptabs button.active{color:var(--accent);border-color:var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:8px;max-height:260px;overflow-y:auto}
+.pgrid.stk-grid{grid-template-columns:repeat(3,1fr)}
+.pgrid button{font-size:22px;padding:4px;border-radius:8px}.pgrid button:hover{background:var(--hover);transform:scale(1.15)}
+.pgrid img{width:100%;aspect-ratio:1;object-fit:contain;cursor:pointer;border-radius:10px;padding:4px;transition:transform .15s var(--ease),background-color .15s}
+.pgrid img:hover{background:var(--hover);transform:scale(1.06)}
+body.mobile #emoji-pop{width:auto;left:8px;right:8px}
+.pgrid::-webkit-scrollbar{width:0}
+
+/* ================= КОМПАКТНЫЙ РЕЖИМ ================= */
+body.compact{font-size:14px}
+body.compact #sidebar{width:290px}
+body.compact .item{padding:4px 8px;gap:9px}
+body.compact .ava{width:38px;height:38px;font-size:14px}.body.compact .ava.sm{width:30px;height:30px}
+body.compact .ava.xl{width:84px;height:84px}
+body.compact .side-top{padding:6px 10px 2px}body.compact .searchbox{padding:4px 10px}
+body.compact .msg{padding:5px 9px 3px;border-radius:12px;max-width:min(480px,82%)}
+body.compact #msgs{gap:2px;padding-top:10px}
+body.compact .prow{padding:7px 18px}body.compact .m-pane{padding:14px;gap:10px}
+body.compact .icon{width:34px;height:34px}body.compact svg.ico{width:20px;height:20px}
+body.compact #chat-head{padding:5px 12px}body.compact #composer{padding:5px 10px}
+
+/* рамка профиля */
+.tgprof.fprof-1,.tgprof.fprof-2,.pcard.fprof-1,.pcard.fprof-2{border:0!important;box-shadow:none!important;outline:0}
+.tgprof.fprof-1{background:linear-gradient(180deg,#8a8a9a24,transparent 45%)}
+.tgprof.fprof-2{background:linear-gradient(180deg,#00000070,transparent 45%)}
+
+/* корона подтверждённого аккаунта */
+.crownw{display:inline-flex;vertical-align:-.2em;margin-right:5px;color:#e9edf2}.crown{width:1.1em;height:1.1em}
+body.light .crownw{color:#59626f}
+/* предупреждение о входе с нового устройства */
+#alerts{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;width:min(560px,94%);pointer-events:none}
+.la{pointer-events:auto;background:var(--panel);border-radius:14px;padding:14px 18px 8px;text-align:center;box-shadow:0 8px 30px #000a}
+.la b{display:block;font-size:15px}.la .lat{color:#6f93b8;margin-top:6px;font-size:14px;line-height:1.4}
+.la-btns{display:flex;justify-content:center;gap:36px;margin-top:8px}
+.la-btns button{padding:7px 10px;font-weight:600;color:var(--accent);border-radius:8px}.la-btns button:hover{background:var(--hover)}.la-btns .no{color:#ee5d57}
+.la{animation:laIn .4s var(--ease)}.la.out{animation:laOut .26s ease forwards}
+@keyframes laIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes laOut{to{opacity:0;transform:translateY(-18px)}}
+
+/* телефон: список разделов настроек */
+.smenu{display:flex;flex-direction:column;gap:6px}
+.srow{display:flex;align-items:center;gap:16px;width:100%;padding:16px 14px;border-radius:14px;background:var(--panel);font-size:16px;text-align:left}
+.srow span{flex:1}.srow .ico{width:22px;height:22px;color:var(--muted)}.srow i:last-child .ico{width:18px;height:18px;opacity:.6}
+.srow:active{background:var(--hover)}
+
+/* баланс GRAM под кнопкой «Подарки» */
+.bal{display:flex;align-items:center;gap:8px;width:fit-content;margin:2px auto 16px;padding:7px 12px;background:#0000003a;border-radius:10px;font-size:14px;color:var(--muted)}
+.bal svg.ico{width:16px;height:16px;color:#cfd8e3}.bn{color:var(--text);font-weight:600}.bn small{font-size:.78em;opacity:.7;font-weight:500}.bu{font-size:11.5px;letter-spacing:.6px}
+.m-pane .bal{margin:0}
+
+/* меню «⋮» */
+#ctx,#hmenu{position:fixed;z-index:40;background:var(--panel);border-radius:14px;box-shadow:0 10px 34px #0009;padding:6px;min-width:200px}
+#hmenu{transform-origin:top right;animation:ctxIn .16s var(--ease)}
+/* сообщение о звонке */
+.callmsg{display:flex;align-items:center;gap:12px;min-width:170px;padding:2px 0}
+.cmi{width:38px;height:38px;border-radius:50%;background:#2fb34433;color:#3fcf5b;display:grid;place-items:center;flex:none}
+.cmi svg.ico{width:19px;height:19px}.callmsg.miss .cmi{background:#e5484d33;color:#ee5d57}
+.callmsg b{display:block;font-size:14.5px}.callmsg small{color:var(--muted);font-size:12.5px}
+/* экран звонка */
+#call{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#06090d;background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--accent) 38%,#000),#05080c 72%);animation:fadeIn .25s}
+.cc{text-align:center;color:#fff;padding:24px;max-width:90%}
+.cav{display:inline-block;border-radius:50%;position:relative}
+.cav .ava.xl{width:132px;height:132px;font-size:46px;border:0}
+.cav.pulse::before,.cav.pulse::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #ffffff66;animation:cring 1.9s ease-out infinite}
+.cav.pulse::after{animation-delay:.95s}
+@keyframes cring{from{transform:scale(.92);opacity:.9}to{transform:scale(1.55);opacity:0}}
+.cc h3{margin-top:20px;font-size:25px}.cst{margin-top:6px;opacity:.8;font-variant-numeric:tabular-nums}
+.cbtns{display:flex;gap:30px;justify-content:center;margin-top:52px}
+.cb{width:66px;height:66px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;color:#fff;transition:transform .12s var(--ease),background-color .2s}
+.cb svg.ico{width:28px;height:28px}.cb.ok{background:#2fb344}.cb.bad{background:#e5484d}.cb.bad svg.ico{transform:rotate(135deg)}.cb.on{background:#fff;color:#111}
+.cb:hover{transform:scale(1.06)}
+/* ===== кнопки профиля: баланс под «Новой историей» ===== */
+.pcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pcol>button{flex:none;width:100%}
+.pcol .bal{margin:0;white-space:nowrap;width:max-content;padding:6px 10px;font-size:13px}
+/* ===== истории ===== */
+.ava.has-story{box-shadow:0 0 0 2px var(--side),0 0 0 4px #3fa9f5}
+.tgprof .ava.has-story.xl{box-shadow:0 0 0 3px var(--panel),0 0 0 6px #3fa9f5}
+.stories{text-align:left}
+.stempty{padding:22px;text-align:center;color:var(--muted);font-size:14px;border-top:6px solid var(--line)}
+.sthead{padding:12px 22px 6px;color:var(--muted);font-size:13px;text-transform:uppercase;border-top:6px solid var(--line)}
+.strow{display:flex;gap:8px;overflow-x:auto;padding:4px 22px 16px}
+.sth{flex:none;width:84px;height:132px;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:12px;padding:6px;text-align:center}
+.sth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sth span{position:relative;text-shadow:0 1px 3px #0009;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.strow::-webkit-scrollbar{height:0}
+.scprev{width:min(220px,60%);aspect-ratio:9/16;border-radius:16px;margin:0 auto;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}
+.scprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svtext{position:relative;text-align:center;padding:14px;overflow-wrap:anywhere;text-shadow:0 1px 4px #0009;font-size:15px}
+.svtext.big{font-size:22px;font-weight:600}
+.btn svg.ico{width:18px;height:18px;display:inline-block;vertical-align:-4px;margin-right:6px}
+#sv{position:fixed;inset:0;z-index:75;background:#000d;display:grid;place-items:center;animation:fadeIn .2s}
+.svbox{position:relative;width:min(420px,100%);height:min(100%,760px);aspect-ratio:9/16;max-height:100%;background:#111;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+body.mobile .svbox{width:100%;height:100%;border-radius:0}
+.svbars{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:4px;z-index:3}
+.svbars span{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}.svbars i{display:block;height:100%;width:0;background:#fff}
+.svbars .done i{width:100%}.svbars .run i{animation:svrun 5s linear forwards}
+@keyframes svrun{to{width:100%}}
+.svhead{position:absolute;top:18px;left:10px;right:6px;z-index:3;display:flex;align-items:center;gap:10px;color:#fff}
+.svhead small{display:block;opacity:.75;font-size:12px}.svhead .icon{color:#fff}
+.svbody{flex:1;display:grid;place-items:center;position:relative;color:#fff}
+.svbody img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.svbody .svtext{position:absolute;left:0;right:0;bottom:34px}.svbody .svtext.big{position:relative;bottom:auto}
+.svnav{position:absolute;top:70px;bottom:0;width:40%;z-index:2}.svnav.l{left:0}.svnav.r{right:0}
+
+/* три кнопки у аватарки — одинакового размера */
+.pcol>button{height:76px;min-height:76px;padding:8px 4px;justify-content:center;font-size:12.5px;line-height:1.2}
+.pcol{align-self:flex-start}
+
+/* ===== подарки в переписке ===== */
+.gcard{align-self:center;width:min(270px,86%);background:var(--panel);border-radius:18px;padding:18px 16px 14px;text-align:center;margin:8px 0;box-shadow:0 2px 12px #0004}
+.gtile{width:118px;height:118px;border-radius:26px;margin:0 auto 12px;display:grid;place-items:center;font-size:62px}
+.gt{font-weight:600;font-size:15px}.gav{display:inline-flex;vertical-align:middle;margin:0 5px}.gav .ava.sm{width:20px;height:20px;font-size:9px;border:0}
+.gcap{margin-top:6px;font-style:italic;font-size:14px;overflow-wrap:anywhere}
+.gx{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.35}
+.gbtn{margin-top:12px;background:#ffffff14;border-radius:16px;padding:7px 22px;font-weight:600}.gbtn:hover{background:#ffffff24}
+.gbig{width:150px;height:150px;border-radius:32px;margin:6px auto;display:grid;place-items:center;font-size:84px}

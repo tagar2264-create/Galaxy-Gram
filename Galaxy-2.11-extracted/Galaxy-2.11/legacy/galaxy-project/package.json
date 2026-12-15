@@ -1,0 +1,39 @@
+{
+  "name": "galaxy-messenger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Galaxy - dark web and Windows desktop messenger starter",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "concurrently \"npm:server\" \"npm:web\"",
+    "server": "node server/index.js",
+    "web": "vite --host 0.0.0.0",
+    "desktop": "concurrently \"npm:server\" \"wait-on http://localhost:5173\" \"electron .\"",
+    "build": "vite build",
+    "dist:win": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^1.2.0",
+    "concurrently": "^9.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "app.galaxy.messenger",
+    "productName": "Galaxy",
+    "files": ["dist/**/*", "desktop/**/*", "package.json"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
